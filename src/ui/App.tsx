@@ -24,6 +24,10 @@ function App() {
     () => statistics.map((stat) => stat.storageData),
     [statistics],
   );
+  const gpuUsages = useMemo(
+    () => statistics.map((stat) => stat.gpuUsage),
+    [statistics],
+  );
   const activeUsages = useMemo(() => {
     switch (activeView) {
       case "CPU":
@@ -32,8 +36,10 @@ function App() {
         return ramUsages;
       case "Storage":
         return storageData;
+      case "GPU":
+        return gpuUsages;
     }
-  }, [activeView, cpuUsages, ramUsages, storageData]);
+  }, [activeView, cpuUsages, ramUsages, storageData, gpuUsages]);
 
   useEffect(() => {
     window.electron.subscribeChangeView((view) => {
@@ -66,6 +72,13 @@ function App() {
             subTitle={(staticData?.totalStorage?.toString() ?? "") + "  GB"}
             data={storageData}
             onClick={() => setActiveView("Storage")}
+          />
+          <SelectOption
+            title="GPU"
+            view="GPU"
+            subTitle={staticData?.gpuModel ?? ""}
+            data={gpuUsages}
+            onClick={() => setActiveView("GPU")}
           />
         </div>
         <div className="mainGrid">

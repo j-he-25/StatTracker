@@ -2,15 +2,17 @@ type Statistics = {
   cpuUsage: number;
   ramUsage: number;
   storageData: number;
+  gpuUsage: number;
 };
 
 type StaticData = {
   totalStorage: number;
   cpuModel: string;
   totalMem: number;
+  gpuModel: string;
 };
 
-type View = "CPU" | "RAM" | "Storage";
+type View = "CPU" | "RAM" | "Storage" | "GPU";
 
 type FrameWindowAction = "minimize" | "maximize" | "close";
 

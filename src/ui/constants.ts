@@ -11,6 +11,10 @@ export const COLOR_MAP = {
     fill: "#9CC34C",
     stroke: "#C7EE5D",
   },
+  GPU: {
+    fill: "#B84CE0",
+    stroke: "#E75DEB",
+  },
 } as const;
 
 export type ViewType = keyof typeof COLOR_MAP;

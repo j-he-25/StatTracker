@@ -5,7 +5,7 @@ import { COLOR_MAP } from "@/ui/constants";
 export type ChartProps = {
   data: number[];
   maxDataPoints: number;
-  selectedView: "CPU" | "RAM" | "Storage";
+  selectedView: "CPU" | "RAM" | "Storage" | "GPU";
 };
 
 export function Chart(props: ChartProps) {
